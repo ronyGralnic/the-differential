@@ -17,7 +17,7 @@
   const VIS=window.REEL_VIS||{};
 
   /* ---------------- decorate scenes as they appear ---------------- */
-  function peek(cfg,kind){ const p=H('div','rx-peek'); const fr=H('button','rx-paper'); fr.type='button'; fr.setAttribute('aria-label','הצצה למסמך האמיתי: לחצו כדי להפוך את הדף');
+  function peek(cfg,kind){ kind=(cfg.kmap||{})[kind]||kind; const p=H('div','rx-peek'); const fr=H('button','rx-paper'); fr.type='button'; fr.setAttribute('aria-label','הצצה למסמך האמיתי: לחצו כדי להפוך את הדף');
     const a=H('img'); a.src=cfg.peek+kind+'-p1.jpg'; a.alt='העמוד הראשון של המסמך'; a.loading='lazy'; const b=H('img','back'); b.src=cfg.peek+kind+'-p2.jpg'; b.alt='עמוד מתוך המסמך'; b.loading='lazy';
     fr.append(a,b); fr.addEventListener('click',()=>fr.classList.toggle('flip')); const l=H('a','rx-open','לפתוח את המסמך (PDF) ←'); l.href=cfg.pdf+kind+'-he.pdf'; l.target='_blank'; l.rel='noopener';
     p.append(H('span','rx-pk','הצצה למסמך האמיתי'),fr,l); return p; }

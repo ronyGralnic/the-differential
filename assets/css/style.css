@@ -3403,3 +3403,9 @@ body.st-plain .st-ch{ opacity:1; }
 .cy-dist.d0{ fill:#f1d8a7; } .cy-dist.d1{ fill:#f1b8a7; } .cy-dist.d2{ fill:#b9d8f0; } .cy-dist.d3{ fill:#c9e3c0; }
 .li-0 .cy-f.t{ fill:#fff3d6; } .li-1 .cy-f.t{ fill:#ffe1d6; } .li-2 .cy-f.t{ fill:#e1f0fb; }
 .fz-scr p{ margin:4px 0 0; line-height:1.55; } .fz-stamp.bad{ border-color:#ff8a6a; color:#ff8a6a; }
+/* entry to the learning lab (learnlab-link.js) */
+.ll-entry{display:grid;gap:3px;margin:12px 0 16px;padding:16px 18px;border-radius:14px;text-decoration:none;color:var(--ink);border:1px solid var(--accent);background:linear-gradient(135deg,var(--accent-soft),var(--surface));box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.ll-entry:hover{transform:translateY(-1px)}
+.ll-entry-k{font:600 12px 'IBM Plex Mono',monospace;color:var(--accent);letter-spacing:.06em}
+.ll-entry b{font-family:'TD Serif',serif;font-size:20px}
+.ll-entry span:last-child{color:var(--ink-dim);font-size:14.5px}

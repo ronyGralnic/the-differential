@@ -148,7 +148,7 @@
     const dots=H('span','cy-dots'); for(let k=0;k<10;k++){ const d=H('i',k===i?'on':''); dots.append(d); } ctl.append(pv,pp,nx,dots,rm,ex); card.append(ctl); }
   function tourGo(i,manual){ if(i>9){ tourEnd(); return; } tour.i=i; if(manual&&tour.t){ clearInterval(tour.t); tour.t=null; } tourShow(i); }
   function tourEnd(){ if(tour&&tour.t) clearInterval(tour.t); tour=null; card.hidden=true; Object.values(BLD).forEach(b=>b.g.classList.remove('hl')); home(); }
-  pM.querySelector('[data-a="play"]').addEventListener('click',()=>{ if(mode!=='market') setMode('market'); tour={i:0,t:null}; stage.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); camTo(MOB?HOME:[60,40,880,545],700); setTimeout(()=>{ tourShow(0); tour.t=reduce?null:setInterval(()=>tourGo(tour.i+1),6500); tourShow(0); },reduce?0:800); });
+  pM.querySelector('[data-a="play"]').addEventListener('click',()=>{ if(mode!=='market') setMode('market'); if(tour&&tour.t) clearInterval(tour.t); const T=tour={i:0,t:null}; stage.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); camTo(MOB?HOME:[60,40,880,545],700); setTimeout(()=>{ if(!tour||tour!==T) return; tour.t=reduce?null:setInterval(()=>{ if(tour) tourGo(tour.i+1); },6500); tourShow(0); },reduce?0:800); });
   pM.querySelector('[data-a="home"]').addEventListener('click',()=>{ tourEnd(); });
   // shock pulse around the ring
   pM.querySelector('[data-a="shock"]').addEventListener('click',()=>{ const dot=S('circle',{r:12,class:'cy-pulse'},roadG); const pathLen=ringPath.getTotalLength(); const t0=performance.now(), dur=reduce?10:5200;

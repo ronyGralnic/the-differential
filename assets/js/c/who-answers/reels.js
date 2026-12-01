@@ -57,7 +57,7 @@ window.REEL['who-answers']={
   const bench=(box,rows,label)=>{ box.innerHTML=`<svg viewBox="0 0 420 230" class="rx-svg" role="img" aria-label="${label}"><rect x="8" y="8" width="404" height="214" rx="10" class="wb-bg"/>${rows.map(([k,v,hot],i)=>`<text x="396" y="${44+i*40}" class="wb-t" text-anchor="start">${k}</text><text x="40" y="${44+i*40}" class="wb-t${hot?' red':''}" text-anchor="start"><tspan direction="ltr" unicode-bidi="embed">${v}</tspan></text><line x1="30" y1="${56+i*40}" x2="396" y2="${56+i*40}" class="wb-l" stroke-dasharray="3 5"/>`).join('')}</svg>`; };
 
   /* ================= Second Call ================= */
-  const SC={cand:'sc',peek:'../../assets/img/peek/sc-',pdf:'downloads/second-call-',char:JUANA,ideaH:'הרעיון: להחזיר את מי שחסר לתוך המדגם',
+  const SC={cand:'sc',peek:'../../assets/img/peek/sc-',pdf:'downloads/second-call-',kmap:{spec:'spec2',arch:'arch2'},char:JUANA,ideaH:'הרעיון: להחזיר את מי שחסר לתוך המדגם',
    bg(bg){ ticker(bg,['יום 3 · 412 תשובות','בלי תואר · צעירים · כפר: 18% מהיעד','מאמץ ← כפר · מסרון','CV 0.52 → 0.34','עוגן: 800 כתובות','גל 2 · שבוע אחרון','"הסר אותי" · כובד','הצהרת מתודולוגיה ✓'],/18%|הסר/); },
    ch:[
     {kind:'ideation',ctx:'לפי הדיווח, אחד או שניים ממאה עונים לסקר, ומי שעונה שונה ממי שלא. ובסתיו 2026, בברזיל ובארה"ב, אנשים שלא באו בדרך כלל באו פתאום. הסוקרים מתקנים במשקלות, אחרי שהסקר נגמר.',
@@ -85,7 +85,7 @@ window.REEL['who-answers']={
     design(box){ box.innerHTML=`<svg viewBox="0 0 420 230" class="rx-svg" role="img" aria-label="מחברת: מכונת המצבים וטבלת הניסיונות"><rect x="8" y="8" width="404" height="214" rx="10" class="wb-bg"/><text x="396" y="40" class="wb-t" text-anchor="start">SAMPLED → ATTEMPTING</text><text x="396" y="64" class="wb-t" text-anchor="start">→ RESPONDED</text><text x="396" y="88" class="wb-t red" text-anchor="start">REFUSED · OPTED_OUT · EXHAUSTED</text><text x="396" y="130" class="wb-t" text-anchor="start">GRANT INSERT, SELECT</text><text x="396" y="154" class="wb-t red" text-anchor="start">ON attempts (no UPDATE)</text><rect x="40" y="40" width="130" height="150" rx="10" class="wb-l blue"/><text x="105" y="80" class="wb-t" text-anchor="middle">תא 6</text><text x="105" y="104" class="wb-t" text-anchor="middle">v3 → v4</text><text x="105" y="140" class="wb-t" text-anchor="middle">מכסה: 4/אדם</text></svg>`; }}};
 
   /* ================= Turnout Signal (falls at architecture) ================= */
-  const TS={cand:'ts',peek:'../../assets/img/peek/ts-',pdf:'downloads/turnout-signal-',char:MIRIAM,ideaH:'הרעיון: לספור לפי מה שאנשים עשו',
+  const TS={cand:'ts',peek:'../../assets/img/peek/ts-',pdf:'downloads/turnout-signal-',kmap:{spec:'spec2',arch:'arch2'},char:MIRIAM,ideaH:'הרעיון: לספור לפי מה שאנשים עשו',
    bg(bg){ ticker(bg,['ד. הייז · 2020 ✓ 2022 ✗ 2024 ✓','סיכוי להצביע: 0.31','התאמה לקובץ: 84%','לא רגילים להצביע: 66% ▲','ברזיל: 0 שורות ✗','גיוס מאוחר: -3.2 ▲','מי לא עונה עכשיו? ?'],/▲|✗|\?/); },
    ch:[
     {kind:'ideation',ctx:'לפי הדיווח, משיבים אופטימיים (או לא כנים) כשהם עונים כמה סביר שיצביעו, וההגעה משתנה מבחירות לבחירות. בן פייג\' שואל אם להאמין ל-8, 9 ו-10.',

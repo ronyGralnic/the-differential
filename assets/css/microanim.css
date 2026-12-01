@@ -1,0 +1,94 @@
+/* microanim.css · styles for assets/js/microanim.js */
+svg.ma{width:100%;height:auto;display:block;direction:rtl;overflow:visible}
+.ma .ma-t{font:500 11px 'TD Hebrew','IBM Plex Sans',sans-serif;fill:var(--ink);text-anchor:middle}
+.ma .ma-s{font-size:10.5px}
+.ma .ma-ltr{direction:ltr;unicode-bidi:plaintext;font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-size:9.5px}
+.ma .ma-w{fill:#fff;font-weight:600}
+.ma .ma-dim{fill:var(--ink-dim)}
+.ma .ma-acc{fill:var(--accent);font-weight:700}
+.ma .ma-hot{fill:var(--risk);font-weight:700}
+.ma .ma-cap{font-size:11px;fill:var(--ink-dim)}
+.ma .ma-big{font-size:26px;font-weight:700}
+.ma .ma-big2{font-size:16px;font-weight:700}
+.ma .ma-box{fill:var(--surface-raised);stroke:var(--ink);stroke-width:1.3}
+.ma .ma-me{stroke:var(--accent);stroke-width:2}
+.ma .ma-x{stroke:var(--risk);fill:var(--risk-soft)}
+.ma .ma-flag{stroke:var(--accent);stroke-dasharray:5 4;fill:var(--accent-soft)}
+.ma .ma-sum{fill:var(--accent-soft);stroke:var(--accent)}
+.ma .ma-key{fill:var(--accent-soft);stroke:var(--accent)}
+.ma .ma-paper{fill:var(--surface-raised);stroke:var(--ink);stroke-width:1.3}
+.ma .ma-fold{fill:none;stroke:var(--ink);stroke-width:1.1}
+.ma .ma-line{stroke:var(--line);stroke-width:2;fill:none}
+.ma .ma-line2{stroke:var(--ink-dim);stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .6s}
+.ma .ma-line2.on{stroke-dashoffset:0}
+.ma .ma-pin{stroke:var(--risk);stroke-width:4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .6s}
+.ma .ma-pin.on{stroke-dashoffset:0}
+.ma .ma-stroke{fill:none;stroke:var(--ink);stroke-width:1.5}
+.ma .ma-arrow{fill:none;stroke:var(--accent);stroke-width:2;marker-end:none;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .5s}
+.ma .ma-arrow.on{stroke-dashoffset:0}
+.ma .ma-link{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:160;stroke-dashoffset:160;transition:stroke-dashoffset .6s}
+.ma .ma-link.on{stroke-dashoffset:0}
+.ma .ma-faint{stroke:var(--line)}
+.ma .ma-head-bar{fill:var(--accent)}
+.ma .ma-colh{fill:var(--lane1);stroke:none}
+.ma .ma-row{fill:var(--surface-raised);stroke:var(--line);stroke-width:1}
+.ma .ma-bar{fill:var(--accent)}
+.ma .ma-ghost{fill:var(--line)}
+.ma .ma-track{fill:var(--lane4)}
+.ma .ma-track2{fill:none;stroke:var(--lane4);stroke-width:10;stroke-linecap:round}
+.ma .ma-needle{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.ma .ma-dot{fill:var(--ink)}
+.ma .ma-target{stroke:var(--risk);stroke-width:2;stroke-dasharray:6 4}
+.ma .ma-lineC{fill:none;stroke:var(--ink-dim);stroke-width:2.5}
+.ma .ma-hotline{stroke:var(--risk);stroke-dasharray:90;stroke-dashoffset:90;transition:stroke-dashoffset .6s}
+.ma .ma-hotline.on{stroke-dashoffset:0}
+.ma .ma-bell{fill:var(--gold);stroke:#8a6d3b;stroke-width:1.2}
+.ma .ma-stop{fill:var(--risk)}
+.ma .ma-lock{fill:var(--gold);stroke:#8a6d3b}
+.ma .ma-vault{fill:var(--lane1);stroke:var(--ink);stroke-width:2}
+.ma .ma-seal{fill:var(--accent)}
+.ma .ma-head{fill:var(--gold);stroke:#8a6d3b}
+.ma .ma-body{fill:var(--gold-soft);stroke:#8a6d3b}
+.ma .ma-beam{fill:var(--accent);opacity:.35}
+.ma .ma-ok circle{fill:var(--accent)}.ma .ma-ok path{fill:none;stroke:#fff;stroke-width:2}
+.ma .ma-bad circle{fill:var(--risk)}.ma .ma-bad path{fill:none;stroke:#fff;stroke-width:2}
+.ma .ma-house{fill:var(--lane4);stroke:var(--line)}
+.ma .ma-pick{fill:var(--lane4);stroke:var(--line);transition:fill .4s}
+.ma .ma-pick.on{fill:var(--accent);stroke:var(--accent)}
+.ma .ma-dotA{fill:var(--accent)}
+.ma .ma-rail{stroke:var(--ink-dim);stroke-width:3}
+.ma .ma-ticket{fill:var(--gold-soft);stroke:#8a6d3b}
+.ma .ma-dbb{fill:var(--lane1);stroke:#4f7ea8;stroke-width:1.6}
+.ma .ma-gear{fill:var(--lane4);stroke:var(--ink-dim);stroke-width:6;stroke-dasharray:6 5}
+.ma .ma-shield{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+/* mechanics: default = fade in when .on */
+.ma [data-t]{opacity:0;transition:opacity .45s ease,transform .7s cubic-bezier(.3,.8,.3,1)}
+.ma [data-t].on{opacity:1}
+.ma .mv{transform:translate(0,0)}
+.ma .mv.on{transform:translate(var(--dx),var(--dy))}
+.ma .mv[data-t]{opacity:1}
+.ma .g{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+.ma .g.on{transform:scaleY(1)}
+.ma .gx{transform-box:fill-box;transform-origin:100% 50%;transform:scaleX(0)}
+.ma .gx.on{transform:scaleX(1)}
+.ma .g2{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(1.35)}
+.ma .g2[data-t]{opacity:1}
+.ma .g2.on{transform:scaleY(.95)}
+.ma .g3{transform-box:fill-box;transform-origin:50% 100%;transform:scale(1)}
+.ma .g3[data-t]{opacity:1}
+.ma .g3.on{transform:scale(var(--s))}
+.ma .g4{transform-box:fill-box;transform-origin:100% 50%;transform:scaleX(1)}
+.ma .g4[data-t]{opacity:1}
+.ma .g4.on{transform:scaleX(var(--w))}
+.ma .rt{transform:rotate(-90deg)}
+.ma .rt[data-t]{opacity:1}
+.ma .rt.on{transform:rotate(var(--r))}
+.ma .sh.on{animation:mash .5s ease 2}
+@keyframes mash{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.ma .bl.on{animation:mabl 1s ease infinite}
+@keyframes mabl{50%{opacity:.35}}
+.ma .spin.on{animation:maspin 3s linear infinite}.ma .spin2.on{animation:maspin 2s linear infinite reverse}
+.ma .spin[data-t],.ma .spin2[data-t]{opacity:1}
+@keyframes maspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){ .ma [data-t]{transition:none!important;animation:none!important} }
+.ma .ma-ltr{font-size:9px}

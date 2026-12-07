@@ -1,0 +1,20 @@
+/* Case 07 · lobby "one minute?" summary (the-thousandth-time). Loaded after quick-data.js. */
+window.QUICK=window.QUICK||{};
+window.QUICK['the-thousandth-time']={
+ he:{kicker:'Case 07 · הסיכום הקצר (כולל ספוילר)',title:'הפעם האלף',
+  rows:[['הבעיה','רובוטים דמויי אדם נעשו זולים פי עשרים, חכמים יותר, וזריזים כמו יד אנושית. אבל רוב מה שנשלח בחצי הראשון של 2026 הלך להופעות, לאיסוף נתונים ולמחקר. רובוט שעושה משהו פעם אחת קל לבנות. רובוט שעושה אותו מאות פעמים ביום, במשך שנים, בבית אמיתי, עדיין לא קיים. הקייס שואל: מה צריך כדי שהרובוט יצליח גם בפעם האלף?'],
+        ['הדרך','שבעה רעיונות לפתרון עברו אלימינציה, שלב אחרי שלב, ולכל נפילה יש סיבה הנדסית. שלושה נפלו כבר על הלוח, הטייס מרחוק נפל בייזום כי כוס מחליקה מהר יותר מהלוך-חזור של האינטרנט, האזור הרך נפל במעבדה כי בדירה אמיתית תמיד יש מישהו קרוב, ושניים הגיעו עד הארכיטקטורה: צי שלומד מכל טעות, ויומן ששוקל כל מפרק.'],
+        ['מה שנשאר','Wear Ledger: לכל כבל, גיד ומפרק יש מונה חיים, כמו לחלק במטוס. המערכת סופרת כיפופים ומחזורי עומס, משווה את מה שהמנוע התבקש לעשות למה שהוא עשה בפועל, צופה מתי חלק יישבר, ומונעת מהרובוט משימות שהגוף כבר לא עומד בהן. Fleet Memory נפל כי בלב השרטוט שלו חסרה קופסה אחת: לשאול אם הטעות באה מהמוח או מהגוף. בלעדיה הצי למד לפצות על אצבע שחוקה, והפיץ את הפיצוי לכל הרובוטים הבריאים.'],
+        ['מה נבנה','מסמכי ייזום, שלוש מעבדות POC שרצות בדפדפן, אפיונים וארכיטקטורות אינטראקטיביים עם מעבדה משובצת, ניתוח FMEA, מודל איום ומסמך עיצוב.']],
+  linksLabel:'שלושת התוצרים הכי חשובים (PDF)',
+  links:[['מסמך האפיון','downloads/wear-ledger-spec2-he.pdf','עשרה פיצ\'רים, כמו יומן של האנגר מטוסים'],['הארכיטקטורה','downloads/wear-ledger-arch2-he.pdf','רכיבים, זרימה, ומה קורה כשמשהו נופל'],['ההכרעה','downloads/the-thousandth-time-decision-he.pdf','למה הגוף ניצח את המוח']],
+  end:'רוצה לעבור את הדרך בעצמך? סגרו את החלון והתחילו משלב 01.'},
+ en:{kicker:'Case 07 · The short version (spoilers)',title:'The thousandth time',
+  rows:[['The problem','Humanoid robots became twenty times cheaper, smarter, and as dexterous as a human hand. Yet most units shipped in the first half of 2026 went to entertainment, data collection and research. A robot that does something once is easy to build. A robot that does it hundreds of times a day, for years, in a real home, does not exist yet. The case asks: what does it take for the robot to succeed the thousandth time?'],
+        ['The path','Seven solution ideas went through step-by-step elimination, each fall with an engineering reason. Three fell on the board; the remote pilot fell at ideation because a slipping cup is faster than an internet round trip; the soft zone fell in the lab because a real apartment always has someone close; and two reached architecture: a fleet that learns from every mistake, and a ledger that weighs every joint.'],
+        ['What remained','Wear Ledger: every cable, tendon and joint gets a life counter, like a part on an aircraft. The system counts bends and load cycles, compares what each motor was asked to do with what it actually did, predicts when a part will fail, and keeps the robot away from tasks its body can no longer handle. Fleet Memory fell because one box was missing from the centre of its diagram: asking whether a mistake came from the brain or the body. Without it the fleet learned to compensate for a worn finger and pushed that compensation to every healthy robot.'],
+        ['What was built','Ideation documents, three in-browser PoC labs, interactive specifications and architectures with an embedded lab, an FMEA, a threat model and a design document.']],
+  linksLabel:'The three most important deliverables (PDF)',
+  links:[['Specification','downloads/wear-ledger-spec2-en.pdf','Ten features, like an aircraft hangar logbook'],['Architecture','downloads/wear-ledger-arch2-en.pdf','Components, flow, and what happens when one fails'],['The decision','downloads/the-thousandth-time-decision-en.pdf','Why the body beat the brain']],
+  end:'Want to walk the path yourself? Close this window and start at stage 01 (the site itself is in Hebrew).'}
+};

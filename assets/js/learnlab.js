@@ -460,10 +460,10 @@ window.LLMount=function(slug,opt){
   const zt=el('div','ll-tabs'), zh=el('div','ll-zoom'), zp=el('p','ll-zp');
   const zL1=el('div','ll-zl'), zL2=el('div','ll-zl'), zL3=el('div','ll-zl');
   Diagram(zL1,{nodes:AR.l1.nodes,links:AR.l1.links,label:'רמה 1'}).state({});
-  Diagram(zL2,{nodes:AR.nodes,links:AR.links.filter(l=>!l.naive),bounds:AR.bounds,vb:AR.vb,label:'רמה 2',cls:'arch'}).state({hi:['alloc']});
+  Diagram(zL2,{nodes:AR.nodes,links:AR.links.filter(l=>!l.naive),bounds:AR.bounds,vb:AR.vb,label:'רמה 2',cls:'arch'}).state({hi:AR.l3.hi||['alloc']});
   const z3=Diagram(zL3,{nodes:AR.l3.nodes,links:AR.l3.links,label:'רמה 3'}); z3.state({});
   zh.append(zL1,zL2,zL3);
-  const ZT=[['רמה 1 · הקשר',zL1,AR.l1.p],['רמה 2 · רכיבים',zL2,AR.l2p],['רמה 3 · בתוך המקצה',zL3,AR.l3.p]];
+  const ZT=[['רמה 1 · הקשר',zL1,AR.l1.p],['רמה 2 · רכיבים',zL2,AR.l2p],['רמה 3 · '+(AR.l3.title||'בתוך המקצה'),zL3,AR.l3.p]];
   ZT.forEach((z,i)=>{ const b=el('button','ll-tab',esc(z[0])); b.type='button'; b.onclick=()=>{ zt.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('on',i===j)); ZT.forEach((y,j)=>{ y[1].classList.toggle('on',i===j); }); zp.textContent=z[2]; }; zt.appendChild(b); });
   sZ.append(zt,zh,zp); zt.firstChild.click();
   sZ.insertAdjacentHTML('beforeend',q('כשמסבירים את המערכת למישהו שלא מכיר אותה, איזו רמה מציגים ראשונה, ולמה?'));
@@ -536,7 +536,7 @@ window.LLMount=function(slug,opt){
   for(const k in DD.N){ if(!k.startsWith('zone:')) continue; const z=DD.N[k]; z.g.style.cursor='pointer'; z.g.addEventListener('click',e=>{
       if(!sel) return; const zone=k.slice(5), want=AR.drillZones[sel];
       if(zone===want){ placed.add(sel); tray.querySelector('[data-id="'+sel+'"]').remove(); dMsg.textContent='נכון. '+(tray.children.length?'הבא.':'כל הרכיבים במקום. עכשיו החצים: לחצו על שני רכיבים.'); sel=null; redraw(); }
-      else { mist++; dMsg.textContent='לא כאן. רמז: '+({core:'מי שמחשב ומחליט, ונתוניו לא יוצאים',field:'מי שפוגש אנשים',pub:'מה שיוצא החוצה'}[want]); z.g.classList.add('shake'); setTimeout(()=>z.g.classList.remove('shake'),500); redraw(); } }); }
+      else { mist++; dMsg.textContent='לא כאן. רמז: '+((AR.zoneHint||{core:'מי שמחשב ומחליט, ונתוניו לא יוצאים',field:'מי שפוגש אנשים',pub:'מה שיוצא החוצה'})[want]); z.g.classList.add('shake'); setTimeout(()=>z.g.classList.remove('shake'),500); redraw(); } }); }
   function pick(id){
     if(!placed.has(id)) return; if(tray.children.length){ dMsg.textContent='קודם מקמו את כל הרכיבים.'; return; }
     if(!picked){ picked=id; dMsg.textContent='ממי לאן? עכשיו לחצו על הרכיב השני.'; redraw(); return; }

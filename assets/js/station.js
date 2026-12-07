@@ -95,8 +95,10 @@
     const pr=el('div','st-promise'); pr.innerHTML=`<h4>${esc(P.promiseT)}</h4>`+(P.promise||S.promise.map(x=>({h:'',p:esc(x)}))).map((x,i)=>
       `<div class="st-pr">${MA&&x.a?`<div class="st-pr-a">${MA.svg(x.a[0],x.a[1])}</div>`:''}<div class="st-pr-t"><b><i>${i+1}</i>${x.h}</b><p>${x.p}</p></div></div>`).join('')+`<p class="st-nopr">${esc(P.noPromise)}</p>`;
     host.append(pr);
+    /* a small "what is new here" box, when the case brief carried a frontier item (from Case 07 on) */
+    if(P.radar){ const R=P.radar; host.append(el('aside','st-radar',`<b class="h">${esc(R.h)}</b><p><b>${esc(R.name)}</b> · <a href="${esc(R.src)}" target="_blank" rel="noopener">המקור</a></p><p>${esc(R.p)}</p><p class="q">${esc(R.q)}</p>`)); }
     /* the analogy */
-    const U=P.soup||P.analogy; const s1=sec(U.h,esc(U.p)); s1.append(U.type==='portions'?portionsWidget(U):soupWidget(U)); s1.insertAdjacentHTML('beforeend',`<p class="st-p">${U.after}</p><p class="st-real">${esc(U.real)}</p>`); host.append(s1);
+    const U=P.soup||P.analogy; const s1=sec(U.h,esc(U.p)); s1.append(typeof U.widget==='function'?U.widget(U,{el,btn,esc,RM}):(U.type==='portions'?portionsWidget(U):soupWidget(U))); s1.insertAdjacentHTML('beforeend',`<p class="st-p">${U.after}</p><p class="st-real">${esc(U.real)}</p>`); host.append(s1);
     /* the kitchen of features */
     const s2=sec(P.mapH,esc(P.mapP)); const FEAT={}; S.features.forEach(f=>FEAT[f.n]=f);
     const grid=el('div','st-layers'); const card=el('div','st-card'); card.setAttribute('aria-live','polite');
@@ -141,7 +143,7 @@
       const name=c?c.name:n.t, tech=c&&c.tech&&c.tech.length?c.tech:(n&&n.s?[n.s]:[]);
       card.innerHTML=`<p class="st-cn">${esc(name)}${c&&c.en?` <small>${esc(c.en)}</small>`:''}</p>${c&&c.role?`<p>${esc(c.role)}</p>`:''}${c&&c.never?`<p class="st-never"><b>אף פעם לא:</b> ${esc(c.never)}</p>`:''}`+
         (tech.length?`<div class="st-chips"><b>טכנולוגיה</b>${tech.map(t=>`<span class="st-chip">${esc(t)}</span>`).join('')}</div>`:'')+
-        (P.glass[id]?`<p class="st-kit"><b>במטבח</b>${esc(P.glass[id])}</p>`:''); }
+        (P.glass[id]?`<p class="st-kit"><b>${esc(P.worldLabel||'במטבח')}</b>${esc(P.glass[id])}</p>`:''); }
     function draw(lv){ level=lv; fig.innerHTML='';
       tabs.querySelectorAll('button').forEach(b=>{ const on=b.dataset.l===lv; b.classList.toggle('on',on); b.setAttribute('aria-selected',String(on)); });
       if(lv==='l1'){ const l1=LA.l1; D=kit.Diagram(fig,{vb:P.l1.vb,nodes:l1.nodes.map(n=>Object.assign({},n,{x:P.l1.pos[n.id][0],y:P.l1.pos[n.id][1]})),links:l1.links.map(l=>l.slice()),label:'שרטוט הקשר (C4 רמה 1) של '+L.name,cls:'arch'}); D.state({});
